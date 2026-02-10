@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import styles from "./Header.module.scss";
 
 import WaveIcon from "shared/assets/wave.svg?react";
@@ -6,12 +6,15 @@ import { classNames } from "shared/lib/classNames";
 import { Flex } from "../Flex";
 import { AnimatedHamburger } from "../AnimatedHamburger";
 import { useWindowSize } from "shared/hooks/useWindowSize";
+import gsap from "gsap";
 
 const defaultItems = ["Discover", "Creators", "Sell", "Stats"];
 
 export const Header = ({ items = defaultItems }: { items?: string[] }) => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+
+  const headerRef = useRef<HTMLHeadElement>(null);
 
   const windowWidth = useWindowSize();
 
@@ -32,11 +35,22 @@ export const Header = ({ items = defaultItems }: { items?: string[] }) => {
     return () => window.removeEventListener("resize", handler);
   }, [isMenuOpen]);
 
+  useEffect(() => {
+    gsap.fromTo(
+      headerRef.current,
+      { y: -100 },
+      {
+        y: 0,
+      },
+    );
+  }, []);
+
   return (
     <>
       <div className={styles.block} />
 
       <header
+        ref={headerRef}
         className={classNames(
           styles.headerWrapper,
           {

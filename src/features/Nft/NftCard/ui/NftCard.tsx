@@ -1,8 +1,15 @@
-import { useEffect, useMemo, useState } from "react";
+import { memo, useEffect, useMemo, useState } from "react";
 import { Button } from "shared/ui/Button";
 import styles from "./NftCard.module.scss";
 import { Flex } from "shared/ui/Flex";
 import EthIcon from "shared/assets/eht.svg?react";
+
+import ImgUrl from "shared/assets/image.png";
+import Img2Url from "shared/assets/image-2.png";
+import Img3Url from "shared/assets/image-3.png";
+import Img4Url from "shared/assets/image-4.png";
+
+const images = [ImgUrl, Img2Url, Img3Url, Img4Url];
 
 type NftCardProps = {
   title: string;
@@ -10,6 +17,8 @@ type NftCardProps = {
   endsInSeconds?: number;
   initialBid?: number;
 };
+
+const getRandomImage = () => images[Math.floor(Math.random() * images.length)];
 
 const randomBetween = (min: number, max: number) =>
   Math.random() * (max - min) + min;
@@ -28,20 +37,17 @@ const formatTime = (totalSeconds: number) => {
   return `${hours}h ${minutes}m ${seconds}s`;
 };
 
-export const NftCard = ({
-  title,
-  imageUrl,
-  endsInSeconds,
-  initialBid,
-}: NftCardProps) => {
+export const NftCard = memo(({ title }: NftCardProps) => {
   const [secondsLeft, setSecondsLeft] = useState(
-    Math.floor(endsInSeconds ?? randomBetween(2 * 3600, 12 * 3600)),
+    Math.floor(randomBetween(2 * 3600, 12 * 3600)),
   );
 
+  const [src] = useState(getRandomImage);
+
   const currentBid = useMemo(() => {
-    const value = initialBid ?? randomBetween(0.5, 3.5);
+    const value = randomBetween(0.5, 3.5);
     return Math.round(value * 100) / 100;
-  }, [initialBid]);
+  }, []);
 
   useEffect(() => {
     const id = setInterval(() => {
@@ -53,7 +59,7 @@ export const NftCard = ({
   return (
     <div className={styles.card}>
       <div className={styles.image}>
-        {imageUrl && <img src={imageUrl} alt={title} />}
+        <img src={src} alt={title} loading="lazy" decoding="async" />
         <div className={styles.badge}>{formatTime(secondsLeft)}</div>
       </div>
 
@@ -74,4 +80,4 @@ export const NftCard = ({
       </Flex>
     </div>
   );
-};
+});

@@ -14,7 +14,7 @@ export const NftSlider = () => {
   const nftList = useAppSelector((s) => s.nft.list);
   const dispatch = useAppDispatch();
 
-  const { extended, refs, handlers } = useInfinitySlider({
+  const { extended, refs, handlers, isReady } = useInfinitySlider({
     items: nftList,
     cardWidth: CARD_WIDTH,
     gap: 28,
@@ -27,11 +27,15 @@ export const NftSlider = () => {
     if (!nftList.length) {
       dispatch(fetchNfts());
     }
-  }, [dispatch, nftList.length]);
+  }, [dispatch]);
 
   return (
     <div className={classNames(styles.slider, {}, ["app-scale"])}>
-      <div className={styles.viewport} ref={viewportRef}>
+      <div
+        className={styles.viewport}
+        ref={viewportRef}
+        style={{ visibility: isReady ? "visible" : "hidden" }}
+      >
         <div ref={trackRef} className={styles.track}>
           {extended.map((slide, i) => (
             <div
