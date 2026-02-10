@@ -1,0 +1,38 @@
+:root {
+  color: #ffffff;
+  background-color: #f1f1f1;
+  font-family:
+    "Inter",
+    system-ui,
+    -apple-system,
+    sans-serif;
+
+  --ui-scale: 1;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+.app-scale {
+  transform: scale(var(--ui-scale));
+  transform-origin: top center;
+}
+
+.app-scale-bottom {
+  transform: scale(var(--ui-scale));
+  transform-origin: bottom center;
+}
+
+@media (min-width: 2560px) {
+  :root {
+    --ui-scale: 1.25;
+  } /* 2K */
+}
+
+@media (min-width: 3840px) {
+  :root {
+    --ui-scale: 1.5;
+  } /* 4K */
+}

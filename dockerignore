@@ -1,0 +1,23 @@
+# мусор/кеш
+node_modules
+dist
+build
+.vite
+.cache
+.tmp
+.DS_Store
+
+# IDE / локальная история
+.history
+.vscode
+
+# git
+.git
+.gitignore
+
+# логи
+*.log
+
+# env
+.env
+.env.*

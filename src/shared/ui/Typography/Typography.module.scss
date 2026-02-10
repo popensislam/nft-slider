@@ -1,0 +1,11 @@
+.title1 {
+  font-size: 46px;
+  font-weight: 600;
+  line-height: 40px;
+
+  color: var(--black);
+
+  @media (max-width: 575px) {
+    font-size: 30px;
+  }
+}

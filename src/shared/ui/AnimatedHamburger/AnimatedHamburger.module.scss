@@ -1,0 +1,125 @@
+.hamburger {
+  cursor: pointer;
+  position: relative;
+  user-select: none;
+  outline: none;
+  z-index: 10;
+}
+.hamburger .bar {
+  position: absolute;
+  border-radius: 9em;
+}
+/* Individual Bars */
+.hamburger .bar1 {
+  top: 20%;
+  left: 6.25%;
+}
+.hamburger .bar2 {
+  top: 45.83%;
+  left: 6.25%;
+}
+.hamburger .bar3 {
+  top: 72.92%;
+  right: 6.25%;
+}
+
+.hamburger.open .bar1 {
+  animation: bar1-open 0.3s forwards;
+}
+.hamburger.open .bar2 {
+  animation: bar2-open 0.3s forwards;
+}
+.hamburger.open .bar3 {
+  animation: bar3-open 0.3s forwards;
+}
+
+.hamburger.close .bar1 {
+  animation: bar1-close 0.3s forwards;
+}
+.hamburger.close .bar2 {
+  animation: bar2-close 0.3s forwards;
+}
+.hamburger.close .bar3 {
+  animation: bar3-close 0.3s forwards;
+}
+
+@keyframes bar1-open {
+  0% {
+    transform: rotate(0);
+    top: 20%;
+  }
+  50% {
+    transform: rotate(0);
+    top: 45.83%;
+  }
+  100% {
+    transform: rotate(45deg);
+    top: 45.83%;
+  }
+}
+@keyframes bar1-close {
+  0% {
+    transform: rotate(45deg);
+    top: 45.83%;
+  }
+  50% {
+    transform: rotate(0);
+    top: 45.83%;
+  }
+  100% {
+    transform: rotate(0);
+    top: 20%;
+  }
+}
+
+@keyframes bar2-open {
+  0% {
+    transform: rotate(0);
+  }
+  50% {
+    transform: rotate(0);
+  }
+  100% {
+    transform: rotate(-45deg);
+  }
+}
+@keyframes bar2-close {
+  0% {
+    transform: rotate(-45deg);
+  }
+  50% {
+    transform: rotate(0);
+  }
+  100% {
+    transform: rotate(0);
+  }
+}
+
+@keyframes bar3-open {
+  0% {
+    top: 72.92%;
+    opacity: 1;
+  }
+  50% {
+    top: 45.83%;
+    opacity: 1;
+  }
+  100% {
+    top: 45.83%;
+    opacity: 0;
+  }
+}
+@keyframes bar3-close {
+  0% {
+    top: 45.83%;
+    opacity: 0;
+  }
+  50% {
+    top: 45.83%;
+    opacity: 1;
+  }
+  100% {
+    top: 72.92%;
+    opacity: 1;
+  }
+}
